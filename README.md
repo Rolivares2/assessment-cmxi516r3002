@@ -2,12 +2,14 @@
 
 Este servicio arma la lista de recordatorios de pago que les llegan por correo a los apoderados de Colegios Cordillera Azul, una red de cuatro colegios en Santiago (La Florida, Ñuñoa, Maipú y Puente Alto) que cobra sus mensualidades con Toku.
 
-Corre una vez al día con la fecha de envío y devuelve los recordatorios de ese día. Cada uno dice a quién va (apoderado y correo), por qué alumno y qué cuota (periodo, monto y vencimiento), desde qué colegio sale (remitente y link de pago) y si la cuota está por vencer o vencida. Los correos los manda otro servicio.
+Corre una vez al día con la fecha de envío y devuelve los recordatorios de ese día. Hay un único recordatorio por apoderado: dice a quién va (apoderado y correo), el remitente, el total a pagar y, agrupadas por colegio (cada uno con su link de pago y subtotal), las cuotas de cada alumno (periodo, monto, vencimiento) y si cada una está por vencer o vencida. El remitente es el del colegio de la cuota con el vencimiento más antiguo. Los correos los manda otro servicio.
 
 ## Qué cuotas se recuerdan
 
 - Las que vencen hoy o en los próximos 3 días: `"tipo": "por_vencer"`.
 - Las que llevan entre 1 y 30 días vencidas: `"tipo": "vencida"`.
+
+No se recuerdan las cuotas pagadas ni anuladas. Tampoco las `en_proceso` (cobro automático ya hecho) durante los 3 días hábiles que tarda el banco en confirmarlo; pasado ese plazo sin confirmación, vuelven a recordarse.
 
 Cada colegio de la red es una cuenta distinta en Toku, con su propio remitente y su propio link de pago.
 
